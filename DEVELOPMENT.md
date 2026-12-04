@@ -140,6 +140,86 @@ npm run test:image-validation
 
 The build produces the Express bundle at `dist/index.js` and the browser assets at `dist/public/`. The image validation suite checks static and animated WebP, truncated images, and cleanup of rejected uploads. On Windows, validation reads the file into memory before decoding so the decoder does not retain a lock on the upload.
 
+### Reproduce WebP submission and download on Windows
+
+The local Windows check used public commit `3e17561`, a fresh PostgreSQL development database, and the Windows startup command above. Each image was attached to a separate synthetic issue through the API.
+
+| Fixture | Submit issue | Read issue details | Download | Content check |
+| --- | --- | --- | --- | --- |
+| Static WebP | HTTP 200 | HTTP 200 | HTTP 200 | Byte-for-byte match, one frame |
+| Animated WebP | HTTP 200 | HTTP 200 | HTTP 200 | Byte-for-byte match, two frames preserved |
+
+1. Prepare the Korean and English OCR files, initialize an empty local database, and start AISRM with `--require sharp` as above. Use the administrator password configured for that database.
+2. In the repository root, save the following as `webp-smoke.mjs`. It generates both images in memory and sends requests only to the loopback server. It creates two disposable issue records in the development database.
+3. Run `node --env-file=.env webp-smoke.mjs` from a second terminal. Each row prints the submission, detail, and download status codes followed by the downloaded frame count. Stop the local test server when finished.
+
+```js
+import assert from "node:assert/strict";
+import sharp from "sharp";
+
+const port = Number(process.env.PORT ?? 5000);
+assert.ok(Number.isInteger(port) && port > 0 && port <= 65535);
+const base = `http://127.0.0.1:${port}`;
+const request = (path, options) =>
+  fetch(base + path, { ...options, signal: AbortSignal.timeout(10000) });
+
+const password = process.env.INITIAL_ADMIN_PASSWORD;
+assert.ok(password, "Set INITIAL_ADMIN_PASSWORD in the local .env file");
+const login = await request("/api/offline/login", {
+  method: "POST",
+  redirect: "manual",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ username: "admin", password }),
+});
+assert.ok(login.ok || login.status === 302, `Login: ${login.status}`);
+const cookie = login.headers.getSetCookie().map((value) => value.split(";")[0]).join("; ");
+assert.ok(cookie, "Login did not return a session cookie");
+const headers = { cookie };
+
+for (const frames of [1, 2]) {
+  const kind = frames === 1 ? "static" : "animated";
+  const width = 24;
+  const pageHeight = 24;
+  const frameBytes = width * pageHeight * 3;
+  const raw = Buffer.alloc(frameBytes * frames, 50);
+  if (frames === 2) raw.fill(220, frameBytes);
+  const image = sharp(raw, {
+    raw: { width, height: pageHeight * frames, channels: 3, ...(frames === 2 && { pageHeight }) },
+  });
+  const original = await image.webp(frames === 2 ? { loop: 0, delay: [80, 100] } : {}).toBuffer();
+  const title = `Synthetic ${kind} WebP report`;
+  const form = new FormData();
+  form.append("title", title);
+  form.append("content", "Synthetic WebP workflow check only.");
+  form.append("system", "역무지원");
+  form.append("attachments", new Blob([original], { type: "image/webp" }), `${kind}.webp`);
+
+  const submitted = await request("/api/errors", { method: "POST", headers, body: form });
+  assert.equal(submitted.status, 200, `${kind} submission`);
+  const { id } = await submitted.json();
+  assert.ok(id, "Missing issue ID");
+  const details = await request("/api/errors/" + encodeURIComponent(id), { headers });
+  assert.equal(details.status, 200, `${kind} detail`);
+  const issue = await details.json();
+  assert.equal(issue.id, id);
+  assert.equal(issue.title, title);
+  const paths = Array.isArray(issue.attachments)
+    ? issue.attachments
+    : JSON.parse(issue.attachments ?? "[]");
+  assert.equal(paths.length, 1);
+  assert.ok(paths[0].startsWith("/uploads/"));
+
+  const download = await request(paths[0], { headers });
+  assert.equal(download.status, 200, `${kind} download`);
+  const bytes = Buffer.from(await download.arrayBuffer());
+  assert.ok(bytes.equals(original), "Downloaded bytes differ");
+  const metadata = await sharp(bytes, { animated: true }).metadata();
+  assert.equal(metadata.format, "webp");
+  assert.equal(metadata.pages ?? 1, frames);
+  console.log(kind, submitted.status, details.status, download.status, frames);
+}
+```
+
 ## Troubleshooting
 
 | Symptom | Check |
