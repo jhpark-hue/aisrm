@@ -14,6 +14,8 @@ AISRM is an AI-assisted issue intake and tracking application. Users can file an
 
 ## Local development
 
+See the [development guide](DEVELOPMENT.md) for a step-by-step installation, the architecture diagram, VS Code breakpoints, and troubleshooting. The [hardware table](DEVELOPMENT.md#development-machine) also covers browser testing and optional local AI workloads.
+
 Use Git, Node.js with npm, and a separate development PostgreSQL database. A practical starting point is 4 logical CPU threads, 8 GB RAM, and 20 GB of available SSD storage for the web application and a small test database. This is a planning estimate. Local inference requires additional memory and model storage.
 
 ```sh
