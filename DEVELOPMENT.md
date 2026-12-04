@@ -220,6 +220,56 @@ for (const frames of [1, 2]) {
 }
 ```
 
+### Reproduce the WebP workflow in a Windows browser
+
+This check was performed on Windows with public commit `2356da8`, a fresh local PostgreSQL database, and the OCR and `sharp` setup above. It used the browser's submission form and reporter dashboard.
+
+| Attachment | Submission form | Reporter detail view | Browser download |
+| --- | --- | --- | --- |
+| Static WebP | Confirmation displayed | Issue and one image displayed | SHA-256 matched the original, one frame |
+| Animated WebP | Confirmation displayed | Issue and one image displayed | SHA-256 matched the original, two frames preserved |
+
+**Prepare the system selector.** After applying the schema, connect your SQL client to the disposable development database configured in `.env`. The form reads its system options from the `systems` setting. Add a synthetic option to an empty database:
+
+```sql
+INSERT INTO settings (key, value, created_at, updated_at)
+VALUES (
+  'systems',
+  '["Local Test System"]',
+  floor(extract(epoch FROM now()))::integer,
+  floor(extract(epoch FROM now()))::integer
+)
+ON CONFLICT (key) DO NOTHING;
+```
+
+If the setting already exists, use one of the configured local options. Reload `/report` after adding the setting. Never run the seed against a production database.
+
+**Create sample attachments.** From the repository root, save this as `create-webp-fixtures.mjs` and run `node create-webp-fixtures.mjs` after installing dependencies:
+
+```js
+import sharp from "sharp";
+
+for (const frames of [1, 2]) {
+  const width = 24;
+  const pageHeight = 24;
+  const frameBytes = width * pageHeight * 3;
+  const raw = Buffer.alloc(frameBytes * frames, 50);
+  if (frames === 2) raw.fill(220, frameBytes);
+  const image = sharp(raw, {
+    raw: { width, height: pageHeight * frames, channels: 3, ...(frames === 2 && { pageHeight }) },
+  });
+  const options = frames === 2 ? { loop: 0, delay: [80, 100] } : {};
+  await image.webp(options).toFile(frames === 2 ? "ui-animated.webp" : "ui-static.webp");
+}
+```
+
+**Submit, view and download.**
+
+1. Open `http://127.0.0.1:5000/report` (adjust the port if needed). Select **Local Test System**, enter a synthetic reporter name and numeric employee ID, and enter an issue description of at least 10 characters.
+2. Attach `ui-static.webp` and check that it appears in the attachment list before submitting. Select **오류 접수** and look for **접수 완료**. Repeat with `ui-animated.webp` and a different synthetic reporter and employee ID.
+3. Open `/desk-login` and sign in as the synthetic reporter for each submission. In this fresh local setup, the submission creates a reporter account with the test employee ID as its initial password. Select **신청 내역 보기**, then open the matching report.
+4. Click the attachment in the detail view to open the full-size preview and use the browser's image-save function. In PowerShell, compare each saved file with the corresponding original using `Get-FileHash -Algorithm SHA256`. The hashes should match for both files. Inspect each WebP with `sharp(..., { animated: true }).metadata()` to verify one and two frames respectively.
+
 ## Troubleshooting
 
 | Symptom | Check |
