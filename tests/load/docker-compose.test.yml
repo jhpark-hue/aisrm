@@ -1,0 +1,58 @@
+version: '3.8'
+
+# Docker Compose configuration for running k6 load tests
+# This allows running tests without installing k6 locally
+
+services:
+  k6-smoke:
+    image: grafana/k6:latest
+    networks:
+      - aisrm-network
+    volumes:
+      - ./:/tests
+    command: run /tests/smoke-test.js
+    environment:
+      - BASE_URL=http://app:7700
+
+  k6-load:
+    image: grafana/k6:latest
+    networks:
+      - aisrm-network
+    volumes:
+      - ./:/tests
+      - ./results:/results
+    command: run --out json=/results/load-test.json /tests/load-test.js
+    environment:
+      - BASE_URL=http://app:7700
+
+  k6-stress:
+    image: grafana/k6:latest
+    networks:
+      - aisrm-network
+    volumes:
+      - ./:/tests
+      - ./results:/results
+    command: run --out json=/results/stress-test.json /tests/stress-test.js
+    environment:
+      - BASE_URL=http://app:7700
+
+  k6-spike:
+    image: grafana/k6:latest
+    networks:
+      - aisrm-network
+    volumes:
+      - ./:/tests
+      - ./results:/results
+    command: run --out json=/results/spike-test.json /tests/spike-test.js
+    environment:
+      - BASE_URL=http://app:7700
+
+networks:
+  aisrm-network:
+    external: true
+
+# Usage:
+# docker-compose -f docker-compose.test.yml run k6-smoke
+# docker-compose -f docker-compose.test.yml run k6-load
+# docker-compose -f docker-compose.test.yml run k6-stress
+# docker-compose -f docker-compose.test.yml run k6-spike

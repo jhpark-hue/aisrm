@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 기반 오류 접수 시스템 제품 소개서</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap');
+
+  :root {
+    --primary: #1e40af;
+    --primary-light: #3b82f6;
+    --primary-dark: #1e3a8a;
+    --accent: #0ea5e9;
+    --accent2: #6366f1;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --dark: #0f172a;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --slide-width: 1280px;
+    --slide-height: 720px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+    background: #1a1a2e;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ─── Navigation ─── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(15,23,42,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 0 32px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-logo img { width: 30px; height: 30px; object-fit: contain; }
+  .nav-logo span { color: #38bdf8; }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+  /* ─── Slide container ─── */
+  .slides { padding-top: 56px; }
+
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide-inner {
+    width: 100%;
+    max-width: var(--slide-width);
+    margin: 0 auto;
+  }
+
+  /* ─── Slide Themes ─── */
+  .slide-cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #0c4a6e 100%);
+    min-height: 100vh;
+  }
+  .slide-dark {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+  }
+  .slide-light {
+    background: var(--bg);
+  }
+  .slide-blue {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    color: #fff;
+  }
+  .slide-gradient {
+    background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+    color: #fff;
+  }
+  .slide-white {
+    background: #ffffff;
+  }
+
+  /* ─── Typography ─── */
+  .slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56,189,248,0.15);
+    border: 1px solid rgba(56,189,248,0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .slide-tag.green { color: #34d399; background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.3); }
+  .slide-tag.purple { color: #a78bfa; background: rgba(167,139,250,0.15); border-color: rgba(167,139,250,0.3); }
+  .slide-tag.orange { color: #fb923c; background: rgba(251,146,60,0.15); border-color: rgba(251,146,60,0.3); }
+  .slide-tag.dark { color: #3b82f6; background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); }
+
+  h1.cover-title {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+  }
+  h1.cover-title span { color: #38bdf8; }
+
+  h2.section-title {
+    font-size: clamp(24px, 3.5vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  h3.sub-title {
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+  .lead {
+    font-size: clamp(14px, 1.5vw, 18px);
+    font-weight: 400;
+    opacity: 0.75;
+    max-width: 720px;
+    line-height: 1.8;
+  }
+
+  /* ─── Section number ─── */
+  .section-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .section-num.dark { color: var(--primary-light); }
+
+  /* ─── Grid layouts ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; }
+  .grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 28px; }
+
+  /* ─── Cards ─── */
+  .card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #38bdf8, #6366f1);
+    border-radius: 16px 16px 0 0;
+  }
+  .card.light {
+    background: #fff;
+    border-color: var(--border);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .card.light::before { background: linear-gradient(90deg, #1d4ed8, #6366f1); }
+  .card.accent::before { background: linear-gradient(90deg, #10b981, #0ea5e9); }
+  .card.orange::before { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+  .card.purple::before { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+    background: rgba(56,189,248,0.15);
+  }
+  .card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .card p, .card li {
+    font-size: 13px;
+    opacity: 0.8;
+    line-height: 1.7;
+  }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li { padding: 3px 0; }
+  .card ul li::before { content: '▸ '; color: #38bdf8; font-size: 10px; }
+
+  /* ─── Stats ─── */
+  .stat-block {
+    text-align: center;
+    padding: 28px 20px;
+  }
+  .stat-number {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1;
+    color: #38bdf8;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.7;
+    letter-spacing: 0.5px;
+  }
+  .stat-sub {
+    font-size: 11px;
+    opacity: 0.5;
+    margin-top: 2px;
+  }
+
+  /* ─── Table ─── */
+  .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+  }
+  .data-table th {
+    background: rgba(56,189,248,0.15);
+    color: #38bdf8;
+    font-weight: 700;
+    padding: 10px 16px;
+    text-align: left;
+    letter-spacing: 0.5px;
+    font-size: 12px;
+  }
+  .data-table th:first-child { border-radius: 8px 0 0 0; }
+  .data-table th:last-child { border-radius: 0 8px 0 0; }
+  .data-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(255,255,255,0.03); }
+  .data-table.light th { background: #eff6ff; color: #1e40af; }
+  .data-table.light td { border-bottom: 1px solid #f1f5f9; color: var(--text); }
+  .data-table.light tr:hover td { background: #f8fafc; }
+
+  /* ─── Badge ─── */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+  .badge-orange { background: rgba(249,115,22,0.2); color: #fdba74; border: 1px solid rgba(249,115,22,0.3); }
+  .badge-yellow { background: rgba(234,179,8,0.2); color: #fde047; border: 1px solid rgba(234,179,8,0.3); }
+  .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+  .badge-blue { background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+
+  /* ─── Timeline / Flow ─── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .flow-item {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 100px;
+    flex: 1;
+  }
+  .flow-arrow {
+    font-size: 20px;
+    color: #38bdf8;
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+
+  /* ─── Batch timeline ─── */
+  .batch-timeline {
+    display: flex;
+    gap: 0;
+    position: relative;
+    margin: 20px 0;
+  }
+  .batch-item {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding-top: 48px;
+  }
+  .batch-item::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0; right: 0;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+  }
+  .batch-item:first-child::before { left: 50%; }
+  .batch-item:last-child::before { right: 50%; }
+  .batch-dot {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #38bdf8;
+    border: 3px solid #0f172a;
+    z-index: 1;
+  }
+  .batch-time {
+    font-size: 15px;
+    font-weight: 800;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  .batch-name {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .batch-desc {
+    font-size: 11px;
+    opacity: 0.6;
+  }
+
+  /* ─── Highlight Box ─── */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(99,102,241,0.15));
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 16px;
+    padding: 24px 28px;
+  }
+  .highlight-box.success {
+    background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(5,150,105,0.1));
+    border-color: rgba(16,185,129,0.3);
+  }
+
+  /* ─── Cover decorations ─── */
+  .cover-decoration {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+  }
+  .deco-1 { width: 400px; height: 400px; background: #3b82f6; top: -100px; right: -100px; }
+  .deco-2 { width: 300px; height: 300px; background: #8b5cf6; bottom: -50px; left: -50px; }
+  .deco-3 { width: 250px; height: 250px; background: #0ea5e9; top: 50%; right: 20%; }
+
+  /* ─── Divider ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    margin: 32px 0;
+  }
+  .divider.dark { background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent); }
+
+  /* ─── List items ─── */
+  .check-list { list-style: none; padding: 0; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .check-list li::before {
+    content: '✓';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    background: rgba(16,185,129,0.2);
+    color: #34d399;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── Comparison table ─── */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+  }
+  .compare-table th {
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+  }
+  .compare-table .col-before { background: rgba(239,68,68,0.1); color: #fca5a5; }
+  .compare-table .col-after { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+  .compare-table .col-item { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); text-align: left; }
+  .compare-table td { padding: 10px 20px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .compare-table td.before { color: rgba(239,68,68,0.8); text-align: center; }
+  .compare-table td.after { color: #34d399; font-weight: 600; text-align: center; }
+
+  /* ─── AI model cards ─── */
+  .model-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .model-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .model-info h5 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .model-info p { font-size: 12px; opacity: 0.6; }
+  .model-size {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: #38bdf8;
+    white-space: nowrap;
+  }
+
+  /* ─── SLA priority table ─── */
+  .sla-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .sla-row:last-child { border-bottom: none; }
+  .sla-priority { width: 60px; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .sla-bar-wrap { flex: 1; background: rgba(255,255,255,0.08); border-radius: 4px; height: 8px; }
+  .sla-bar { height: 8px; border-radius: 4px; }
+  .sla-value { font-size: 12px; opacity: 0.7; white-space: nowrap; width: 120px; text-align: right; }
+
+  /* ─── Architecture diagram ─── */
+  .arch-layer {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .arch-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    width: 90px;
+    flex-shrink: 0;
+  }
+  .arch-items { display: flex; gap: 8px; flex-wrap: wrap; }
+  .arch-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ─── ROI boxes ─── */
+  .roi-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+  .roi-icon { font-size: 28px; margin-bottom: 10px; }
+  .roi-val { font-size: 28px; font-weight: 900; color: #34d399; letter-spacing: -1px; margin-bottom: 4px; }
+  .roi-label { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .roi-sub { font-size: 11px; opacity: 0.5; }
+
+  /* ─── Footer slide ─── */
+  .footer-slide {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #0c4a6e 100%);
+  }
+
+  /* ─── Print / PDF ─── */
+  @media print {
+    .nav { display: none; }
+    .slides { padding-top: 0; }
+    .slide {
+      page-break-after: always;
+      min-height: 100vh;
+      break-after: page;
+    }
+    body { background: #fff; }
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-4, .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); }
+    .batch-timeline { flex-direction: column; gap: 16px; }
+    .batch-item { padding-top: 0; padding-left: 48px; }
+    .batch-item::before { width: 4px; height: 100%; top: 0; bottom: 0; left: 20px; right: auto; }
+    .batch-dot { top: 8px; left: 20px; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-logo">
+    <img src="/ai-error-system-logo.png" alt="AI 기반 오류 접수 시스템 로고">
+    <span>AI 기반 오류 접수 시스템</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#cover">개요</a></li>
+    <li><a href="#scale">규모</a></li>
+    <li><a href="#features">주요기능</a></li>
+    <li><a href="#workflow">워크플로우</a></li>
+    <li><a href="#ai">AI 기능</a></li>
+    <li><a href="#itil">SLA/ITIL</a></li>
+    <li><a href="#security">보안</a></li>
+    <li><a href="#deploy">배포</a></li>
+    <li><a href="#spec">사양</a></li>
+    <li><a href="#effect">기대효과</a></li>
+    <li><a href="#stack">기술스택</a></li>
+  </ul>
+</nav>
+
+<div class="slides">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 1 : Cover -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-cover" id="cover">
+  <div class="cover-decoration deco-1"></div>
+  <div class="cover-decoration deco-2"></div>
+  <div class="cover-decoration deco-3"></div>
+  <div class="slide-inner" style="position:relative;z-index:1;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:32px;">
+       <img src="/ai-error-system-logo.png" alt="AI 기반 오류 접수 시스템 로고" style="width:40px;height:40px;object-fit:contain;border-radius:10px;">
+      <span style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:2px;">AI-POWERED ITSM</span>
+    </div>
+    <h1 class="cover-title">
+       <span>AI 기반 오류 접수 시스템</span><br>
+       AI 기반 통합 IT<br>서비스 요청 관리 시스템
+    </h1>
+    <p class="lead" style="margin:20px 0 40px;color:rgba(255,255,255,0.65);">
+      AI 자동화 · 폐쇄망(Air-Gapped) 완전 지원 · ITIL 기반 SLA 관리 · 한국어 최적화<br>
+      오류 접수부터 해결까지, AI가 함께합니다.
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:10px 20px;font-size:13px;font-weight:600;color:#7dd3fc;">🤖 하이브리드 AI 아키텍처</div>
+      <div style="background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);border-radius:10px;padding:10px 20px;font-size:13px;font-weight:600;color:#a5b4fc;">🔒 완전 폐쇄망 지원</div>
+      <div style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:10px 20px;font-size:13px;font-weight:600;color:#6ee7b7;">📊 ITIL 기반 SLA</div>
+      <div style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:10px 20px;font-size:13px;font-weight:600;color:#fcd34d;">🇰🇷 한국어 최적화</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 2 : 프로젝트 규모 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-dark" id="scale">
+  <div class="slide-inner">
+    <div class="section-num">01 — PROJECT SCALE</div>
+    <h2 class="section-title" style="color:#fff;">중대형 엔터프라이즈급<br>시스템 규모</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.6);margin-bottom:40px;">631 기능 점수(Function Points)로 측정된 완성도 높은 IT 서비스 관리 플랫폼</p>
+    <div class="grid-3" style="margin-bottom:28px;">
+      <div class="card" style="text-align:center;padding:32px 20px;">
+        <div class="stat-number">631</div>
+        <div class="stat-label" style="color:rgba(255,255,255,0.6);">기능 점수 (FP)</div>
+        <div class="stat-sub" style="color:rgba(255,255,255,0.35);">중대형 엔터프라이즈급</div>
+      </div>
+      <div class="card" style="text-align:center;padding:32px 20px;">
+        <div class="stat-number">80<span style="font-size:28px;">+</span></div>
+        <div class="stat-label" style="color:rgba(255,255,255,0.6);">API 엔드포인트</div>
+        <div class="stat-sub" style="color:rgba(255,255,255,0.35);">RESTful API 완비</div>
+      </div>
+      <div class="card" style="text-align:center;padding:32px 20px;">
+        <div class="stat-number">18</div>
+        <div class="stat-label" style="color:rgba(255,255,255,0.6);">관리자 대시보드 탭</div>
+        <div class="stat-sub" style="color:rgba(255,255,255,0.35);">모든 ITSM 기능 통합</div>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="card" style="text-align:center;padding:20px;">
+        <div style="font-size:28px;font-weight:900;color:#a78bfa;margin-bottom:4px;">17<span style="font-size:16px;">+</span></div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);">프론트엔드 페이지</div>
+      </div>
+      <div class="card" style="text-align:center;padding:20px;">
+        <div style="font-size:28px;font-weight:900;color:#34d399;margin-bottom:4px;">15<span style="font-size:16px;">+</span></div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);">DB 테이블</div>
+      </div>
+      <div class="card" style="text-align:center;padding:20px;">
+        <div style="font-size:28px;font-weight:900;color:#fb923c;margin-bottom:4px;">5</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);">AI 모델 (온/오프라인)</div>
+      </div>
+      <div class="card" style="text-align:center;padding:20px;">
+        <div style="font-size:28px;font-weight:900;color:#f472b6;margin-bottom:4px;">40<span style="font-size:16px;">+</span></div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);">Prometheus 메트릭</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 3 : 핵심 차별점 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-light" id="features">
+  <div class="slide-inner">
+    <div class="section-num dark">02 — KEY DIFFERENTIATORS</div>
+    <h2 class="section-title" style="color:var(--dark);">AI 기반 오류 접수 시스템 4가지 핵심 차별점</h2>
+    <p class="lead" style="color:var(--text-light);margin-bottom:36px;">경쟁 제품과 명확히 구분되는 혁신적 기능들</p>
+    <div class="grid-2" style="gap:20px;">
+      <div class="card light">
+        <div class="card-icon" style="background:#eff6ff;font-size:24px;">🤖</div>
+        <h4 style="color:var(--primary);">AI 완전 자동화</h4>
+        <ul class="check-list" style="margin-top:8px;">
+          <li style="font-size:13px;">오류 제목 AI 자동 생성</li>
+          <li style="font-size:13px;">담당 시스템 AI 자동 분류</li>
+          <li style="font-size:13px;">이미지 OCR 텍스트 자동 추출</li>
+          <li style="font-size:13px;">이미지 내용 AI 자동 설명</li>
+          <li style="font-size:13px;">유사 오류 사례 자동 검색</li>
+          <li style="font-size:13px;">AI 해결 방안 자동 제안</li>
+        </ul>
+      </div>
+      <div class="card light accent">
+        <div class="card-icon" style="background:#f0fdf4;font-size:24px;">🔒</div>
+        <h4 style="color:#065f46;">완전 폐쇄망(Air-Gap) 지원</h4>
+        <ul class="check-list" style="margin-top:8px;">
+          <li style="font-size:13px;">인터넷 없이 모든 AI 기능 작동</li>
+          <li style="font-size:13px;">prepare-offline.sh 원클릭 패키징</li>
+          <li style="font-size:13px;">USB/망 전환 장비로 배포</li>
+          <li style="font-size:13px;">로컬 AI 모델 (Qwen 2.5 1.5B)</li>
+          <li style="font-size:13px;">오프라인 라이선스 검증</li>
+          <li style="font-size:13px;">오프라인 OCR (traineddata.gz)</li>
+        </ul>
+      </div>
+      <div class="card light orange">
+        <div class="card-icon" style="background:#fffbeb;font-size:24px;">📊</div>
+        <h4 style="color:#92400e;">ITIL 기반 서비스 관리</h4>
+        <ul class="check-list" style="margin-top:8px;">
+          <li style="font-size:13px;">4단계 우선순위별 SLA 자동 추적</li>
+          <li style="font-size:13px;">영업시간 기반 SLA 계산</li>
+          <li style="font-size:13px;">인시던트/문제/변경/자산 관리</li>
+          <li style="font-size:13px;">SLA 위반 자동 감지 (04:00 AM)</li>
+          <li style="font-size:13px;">실시간 SLA 타이머 표시</li>
+          <li style="font-size:13px;">승인/반려 워크플로우</li>
+        </ul>
+      </div>
+      <div class="card light purple">
+        <div class="card-icon" style="background:#faf5ff;font-size:24px;">🇰🇷</div>
+        <h4 style="color:#581c87;">한국어 완전 최적화</h4>
+        <ul class="check-list" style="margin-top:8px;">
+          <li style="font-size:13px;">한국어 특화 LLM (Qwen 2.5 1.5B)</li>
+          <li style="font-size:13px;">한국어 + 영어 OCR (Tesseract.js)</li>
+          <li style="font-size:13px;">한국어 음성 인식 지원</li>
+          <li style="font-size:13px;">한국어 RAG 질의응답</li>
+          <li style="font-size:13px;">한국 공휴일 SLA 계산 반영</li>
+          <li style="font-size:13px;">전체 UI 한국어 제공</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 4 : 오류 처리 워크플로우 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-dark" id="workflow">
+  <div class="slide-inner">
+    <div class="section-num">03 — ERROR WORKFLOW</div>
+    <h2 class="section-title" style="color:#fff;">오류 처리 워크플로우</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.6);margin-bottom:40px;">접수부터 해결까지 완전 자동화된 4단계 프로세스</p>
+
+    <div style="display:flex;align-items:stretch;gap:12px;margin-bottom:36px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:160px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);border-radius:16px;padding:24px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:12px;">📝</div>
+        <div style="font-size:14px;font-weight:700;color:#7dd3fc;margin-bottom:8px;">① 오류 접수</div>
+        <ul style="list-style:none;font-size:12px;color:rgba(255,255,255,0.6);text-align:left;line-height:2;">
+          <li>• 사번/이름으로 접수</li>
+          <li>• AI 제목 자동생성</li>
+          <li>• 시스템 자동분류</li>
+          <li>• 이미지 첨부 지원</li>
+          <li>• 우선순위 설정</li>
+        </ul>
+      </div>
+      <div style="display:flex;align-items:center;color:#38bdf8;font-size:24px;">▶</div>
+      <div style="flex:1;min-width:160px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);border-radius:16px;padding:24px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:12px;">📋</div>
+        <div style="font-size:14px;font-weight:700;color:#a5b4fc;margin-bottom:8px;">② 접수 확인</div>
+        <ul style="list-style:none;font-size:12px;color:rgba(255,255,255,0.6);text-align:left;line-height:2;">
+          <li>• 관리자 검토</li>
+          <li>• 담당자 배정</li>
+          <li>• SLA 타이머 시작</li>
+          <li>• D-day 배지 표시</li>
+          <li>• 우선순위 조정</li>
+        </ul>
+      </div>
+      <div style="display:flex;align-items:center;color:#38bdf8;font-size:24px;">▶</div>
+      <div style="flex:1;min-width:160px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:16px;padding:24px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:12px;">⚙️</div>
+        <div style="font-size:14px;font-weight:700;color:#fcd34d;margin-bottom:8px;">③ 처리 중</div>
+        <ul style="list-style:none;font-size:12px;color:rgba(255,255,255,0.6);text-align:left;line-height:2;">
+          <li>• 오류 원인 분석</li>
+          <li>• AI 솔루션 검색</li>
+          <li>• 처리 내용 기록</li>
+          <li>• 댓글 소통</li>
+          <li>• 보류 처리 가능</li>
+        </ul>
+      </div>
+      <div style="display:flex;align-items:center;color:#38bdf8;font-size:24px;">▶</div>
+      <div style="flex:1;min-width:160px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:16px;padding:24px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:12px;">✅</div>
+        <div style="font-size:14px;font-weight:700;color:#6ee7b7;margin-bottom:8px;">④ 완료/승인</div>
+        <ul style="list-style:none;font-size:12px;color:rgba(255,255,255,0.6);text-align:left;line-height:2;">
+          <li>• 처리 결과 제출</li>
+          <li>• 관리자 승인/반려</li>
+          <li>• SLA 결과 기록</li>
+          <li>• 지식베이스 등록</li>
+          <li>• 통계 반영</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="highlight-box">
+        <div style="font-size:13px;font-weight:700;color:#38bdf8;margin-bottom:8px;">👥 사용자 유형별 접근</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.8;">
+          <div><span class="badge badge-red">일반</span> 오류 접수, 내 이력 조회</div>
+          <div><span class="badge badge-blue">담당자</span> 오류 처리, 상세 분석</div>
+          <div><span class="badge badge-green">관리자</span> 전체 관리, 설정, 보고서</div>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div style="font-size:13px;font-weight:700;color:#38bdf8;margin-bottom:8px;">🔔 자동 알림 기능</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.8;">
+          SLA 접근 경고 자동 감지<br>
+          D-day 배지 실시간 표시<br>
+          SLA 위반 일별 자동 체크<br>
+          공지사항 팝업 자동 표시
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div style="font-size:13px;font-weight:700;color:#38bdf8;margin-bottom:8px;">📎 첨부파일 지원</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.8;">
+          드래그 앤 드롭 업로드<br>
+          이미지 OCR 자동 처리<br>
+          CLIP 이미지 분석<br>
+          유사 이미지 검색
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 5 : 관리자 대시보드 18탭 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-white" id="dashboard">
+  <div class="slide-inner">
+    <div class="section-num dark">04 — ADMIN DASHBOARD</div>
+    <h2 class="section-title" style="color:var(--dark);">관리자 대시보드 — 18개 통합 탭</h2>
+    <p class="lead" style="color:var(--text-light);margin-bottom:32px;">모든 ITSM 기능이 하나의 대시보드에 통합되어 있습니다</p>
+    <div class="grid-2">
+      <div>
+        <table class="data-table light" style="font-size:12px;">
+          <thead><tr><th style="width:40px;">#</th><th>탭 이름</th><th>주요 기능</th></tr></thead>
+          <tbody>
+            <tr><td style="color:#6366f1;font-weight:700;">1</td><td><strong>오류 접수</strong></td><td style="color:var(--text-light);">전체 오류 목록, 필터, 검색</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">2</td><td><strong>처리 완료</strong></td><td style="color:var(--text-light);">완료/처리중 이력, 주간 통계</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">3</td><td><strong>통계 대시보드</strong></td><td style="color:var(--text-light);">시스템별/우선순위별 차트</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">4</td><td><strong>고급 분석</strong></td><td style="color:var(--text-light);">AI 트렌드 분석, 예측</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">5</td><td><strong>이미지 검색</strong></td><td style="color:var(--text-light);">CLIP 기반 유사 이미지 검색</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">6</td><td><strong>지식베이스</strong></td><td style="color:var(--text-light);">RAG 문서 관리 및 질의응답</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">7</td><td><strong>감사 로그</strong></td><td style="color:var(--text-light);">시스템 변경 이력 추적</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">8</td><td><strong>보고서</strong></td><td style="color:var(--text-light);">기간별 처리 보고서 자동 생성</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">9</td><td><strong>변경 관리</strong></td><td style="color:var(--text-light);">IT 변경 요청 관리 (ITIL)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table class="data-table light" style="font-size:12px;">
+          <thead><tr><th style="width:40px;">#</th><th>탭 이름</th><th>주요 기능</th></tr></thead>
+          <tbody>
+            <tr><td style="color:#6366f1;font-weight:700;">10</td><td><strong>자산 관리</strong></td><td style="color:var(--text-light);">IT 자산 등록 및 이력 관리</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">11</td><td><strong>서버 모니터링</strong></td><td style="color:var(--text-light);">실시간 서버 성능 모니터링</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">12</td><td><strong>문제 관리</strong></td><td style="color:var(--text-light);">근본 원인 분석 (ITIL)</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">13</td><td><strong>AI 솔루션</strong></td><td style="color:var(--text-light);">AI 기반 해결 방안 제안</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">14</td><td><strong>외부 연동</strong></td><td style="color:var(--text-light);">외부 시스템 연동 관리</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">15</td><td><strong>시스템 설정</strong></td><td style="color:var(--text-light);">시스템 구성 및 환경 설정</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">16</td><td><strong>사용자 관리</strong></td><td style="color:var(--text-light);">계정 및 권한(RBAC) 관리</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">17</td><td><strong>AI 모델 관리</strong></td><td style="color:var(--text-light);">AI 모델 등록, 상태, 성능</td></tr>
+            <tr><td style="color:#6366f1;font-weight:700;">18</td><td><strong>SLA 관리</strong></td><td style="color:var(--text-light);">SLA 정책 설정 및 현황</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 6 : AI 기능 상세 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-dark" id="ai">
+  <div class="slide-inner">
+    <div class="section-num">05 — AI FEATURES</div>
+    <h2 class="section-title" style="color:#fff;">하이브리드 AI 아키텍처</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.6);margin-bottom:36px;">인터넷 연결 여부에 따라 온라인/오프라인 AI를 자동으로 전환합니다</p>
+
+    <div class="grid-2" style="margin-bottom:28px;">
+      <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.25);border-radius:16px;padding:24px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <div style="width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;"></div>
+          <span style="font-size:14px;font-weight:700;color:#93c5fd;">온라인 모드 (인터넷 연결 시)</span>
+        </div>
+        <div class="model-card" style="margin-bottom:8px;">
+          <div class="model-icon" style="background:rgba(59,130,246,0.2);">🌐</div>
+          <div class="model-info"><h5>Google Gemini 2.5</h5><p>제목 생성 · 시스템 분류 · 내용 분석</p></div>
+          <div class="model-size">API</div>
+        </div>
+        <div class="model-card">
+          <div class="model-icon" style="background:rgba(59,130,246,0.2);">🖼️</div>
+          <div class="model-info"><h5>KoCLIP-v1.0</h5><p>한국어 이미지 분석 · 설명 생성</p></div>
+          <div class="model-size">API</div>
+        </div>
+      </div>
+      <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);border-radius:16px;padding:24px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <div style="width:10px;height:10px;border-radius:50%;background:#f59e0b;"></div>
+          <span style="font-size:14px;font-weight:700;color:#a5b4fc;">오프라인 모드 (폐쇄망/에어갭)</span>
+        </div>
+        <div class="model-card" style="margin-bottom:8px;">
+          <div class="model-icon" style="background:rgba(99,102,241,0.2);">🧠</div>
+          <div class="model-info"><h5>Qwen 2.5 1.5B (GGUF Q4_K_M)</h5><p>RAG 응답 · 제목 생성 · 한국어 LLM</p></div>
+          <div class="model-size">1.0GB</div>
+        </div>
+        <div class="model-card" style="margin-bottom:8px;">
+          <div class="model-icon" style="background:rgba(99,102,241,0.2);">📐</div>
+          <div class="model-info"><h5>all-MiniLM-L6-v2</h5><p>텍스트 임베딩 · 시맨틱 검색</p></div>
+          <div class="model-size">80MB</div>
+        </div>
+        <div class="model-card" style="margin-bottom:8px;">
+          <div class="model-icon" style="background:rgba(99,102,241,0.2);">👁️</div>
+          <div class="model-info"><h5>CLIP ViT-B/32</h5><p>이미지 임베딩 · 유사 이미지 검색</p></div>
+          <div class="model-size">150MB</div>
+        </div>
+        <div class="model-card">
+          <div class="model-icon" style="background:rgba(99,102,241,0.2);">📝</div>
+          <div class="model-info"><h5>Tesseract OCR</h5><p>한국어+영어 문자 인식</p></div>
+          <div class="model-size">55MB</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+      <div style="font-size:28px;">💡</div>
+      <div>
+        <div style="font-size:14px;font-weight:700;color:#38bdf8;margin-bottom:4px;">AI 제목 자동 생성 예시</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);">
+          입력: <em style="color:#fcd34d;">"역무자동화 시스템에서 승차권 발매 시 결제 화면이 먹통이 되고 카드 결제가 진행되지 않습니다."</em>
+        </div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-top:4px;">
+          AI 생성: <strong style="color:#34d399;">"역무자동화 - 승차권 발매 카드결제 화면 오류"</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 7 : RAG 지식베이스 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-light" id="rag">
+  <div class="slide-inner">
+    <div class="section-num dark">06 — RAG KNOWLEDGE BASE</div>
+    <h2 class="section-title" style="color:var(--dark);">RAG 지식베이스 시스템</h2>
+    <p class="lead" style="color:var(--text-light);margin-bottom:36px;">과거 해결 사례와 기술 문서를 기반으로 AI가 즉시 해결 방안을 제시합니다</p>
+
+    <div class="grid-2-1" style="align-items:start;">
+      <div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:28px;">
+          <h3 class="sub-title" style="color:var(--primary);font-size:16px;margin-bottom:20px;">📚 RAG 파이프라인</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;background:#1d4ed8;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0;">1</div>
+              <div style="font-size:13px;"><strong>문서 등록</strong> — PDF, DOCX 업로드 (officeparser 추출)</div>
+            </div>
+            <div style="height:1px;background:#e2e8f0;margin-left:44px;"></div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;background:#1d4ed8;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0;">2</div>
+              <div style="font-size:13px;"><strong>벡터 임베딩</strong> — MiniLM-L6-v2로 384차원 벡터 변환</div>
+            </div>
+            <div style="height:1px;background:#e2e8f0;margin-left:44px;"></div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;background:#1d4ed8;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0;">3</div>
+              <div style="font-size:13px;"><strong>Milvus 저장</strong> — 벡터 데이터베이스에 영구 보관</div>
+            </div>
+            <div style="height:1px;background:#e2e8f0;margin-left:44px;"></div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;background:#6366f1;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0;">4</div>
+              <div style="font-size:13px;"><strong>질문 임베딩</strong> — 사용자 질문 벡터 변환</div>
+            </div>
+            <div style="height:1px;background:#e2e8f0;margin-left:44px;"></div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;background:#6366f1;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0;">5</div>
+              <div style="font-size:13px;"><strong>유사 문서 검색</strong> — 코사인 유사도 기반 Top-K 검색</div>
+            </div>
+            <div style="height:1px;background:#e2e8f0;margin-left:44px;"></div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;background:#10b981;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0;">6</div>
+              <div style="font-size:13px;"><strong>LLM 응답 생성</strong> — Qwen 2.5 1.5B로 한국어 답변</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card light" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:8px;">⚡</div>
+          <h4 style="color:var(--primary);font-size:14px;margin-bottom:6px;">검색 속도</h4>
+          <p style="font-size:13px;color:var(--text-light);">기존 수동 검색 10~30분 → RAG 기반 3~5초</p>
+        </div>
+        <div class="card light" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:8px;">📁</div>
+          <h4 style="color:var(--primary);font-size:14px;margin-bottom:6px;">지원 문서</h4>
+          <p style="font-size:13px;color:var(--text-light);">PDF, DOCX, TXT 등 업무 문서 전체 지원</p>
+        </div>
+        <div class="card light" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:8px;">🔄</div>
+          <h4 style="color:var(--primary);font-size:14px;margin-bottom:6px;">자동 임베딩</h4>
+          <p style="font-size:13px;color:var(--text-light);">매일 03:00 AM 신규 문서 자동 벡터화</p>
+        </div>
+        <div class="card light" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:8px;">🇰🇷</div>
+          <h4 style="color:var(--primary);font-size:14px;margin-bottom:6px;">한국어 응답</h4>
+          <p style="font-size:13px;color:var(--text-light);">Qwen 2.5 최적 한국어 답변 생성</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 8 : SLA / ITIL -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-dark" id="itil">
+  <div class="slide-inner">
+    <div class="section-num">07 — SLA &amp; ITIL</div>
+    <h2 class="section-title" style="color:#fff;">ITIL 기반 SLA 자동 관리</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.6);margin-bottom:36px;">접수 즉시 SLA 타이머 자동 시작 · 영업시간 기반 계산 · 위반 자동 감지</p>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="font-size:16px;font-weight:700;color:#38bdf8;margin-bottom:16px;">📊 4단계 우선순위별 SLA 정책</h3>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:20px;">
+          <div class="sla-row">
+            <div class="sla-priority"><span class="badge badge-red">🔴 긴급</span></div>
+            <div class="sla-bar-wrap"><div class="sla-bar" style="background:#ef4444;width:100%;"></div></div>
+            <div class="sla-value" style="color:#fca5a5;">응답 30분 / 해결 4h (24×7)</div>
+          </div>
+          <div class="sla-row">
+            <div class="sla-priority"><span class="badge badge-orange">🟠 높음</span></div>
+            <div class="sla-bar-wrap"><div class="sla-bar" style="background:#f97316;width:75%;"></div></div>
+            <div class="sla-value" style="color:#fdba74;">응답 2h / 해결 8h</div>
+          </div>
+          <div class="sla-row">
+            <div class="sla-priority"><span class="badge badge-yellow">🟡 보통</span></div>
+            <div class="sla-bar-wrap"><div class="sla-bar" style="background:#eab308;width:50%;"></div></div>
+            <div class="sla-value" style="color:#fde047;">응답 4h / 해결 24h</div>
+          </div>
+          <div class="sla-row">
+            <div class="sla-priority"><span class="badge badge-green">🟢 낮음</span></div>
+            <div class="sla-bar-wrap"><div class="sla-bar" style="background:#22c55e;width:25%;"></div></div>
+            <div class="sla-value" style="color:#86efac;">응답 8h / 해결 72h</div>
+          </div>
+          <div style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.4);">* 긴급은 24×7, 나머지는 영업시간(평일 09:00~18:00) 기준</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:16px;font-weight:700;color:#38bdf8;margin-bottom:16px;">🏗️ ITSM 4대 프로세스</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="card" style="padding:16px;display:flex;gap:12px;align-items:flex-start;">
+            <div style="font-size:18px;flex-shrink:0;">🚨</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;margin-bottom:4px;">인시던트 관리</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.6);">오류 접수 · 우선순위 분류 · 담당자 배정 · SLA 추적 · 에스컬레이션</div>
+            </div>
+          </div>
+          <div class="card" style="padding:16px;display:flex;gap:12px;align-items:flex-start;">
+            <div style="font-size:18px;flex-shrink:0;">🔍</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;margin-bottom:4px;">문제 관리</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.6);">근본 원인 분석 · 문제 등록 · 해결방안 도출 · 재발 방지 · 지식 등록</div>
+            </div>
+          </div>
+          <div class="card" style="padding:16px;display:flex;gap:12px;align-items:flex-start;">
+            <div style="font-size:18px;flex-shrink:0;">🔄</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;margin-bottom:4px;">변경 관리</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.6);">변경 요청 · 영향도 평가 · 승인 프로세스 · 구현/검증 · 사후 검토</div>
+            </div>
+          </div>
+          <div class="card" style="padding:16px;display:flex;gap:12px;align-items:flex-start;">
+            <div style="font-size:18px;flex-shrink:0;">🖥️</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;margin-bottom:4px;">자산 관리</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.6);">자산 등록 · 이력 관리 · 상태 추적 · 폐기 관리</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 9 : 보안 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-light" id="security">
+  <div class="slide-inner">
+    <div class="section-num dark">08 — SECURITY</div>
+    <h2 class="section-title" style="color:var(--dark);">엔터프라이즈급 보안 설계</h2>
+    <p class="lead" style="color:var(--text-light);margin-bottom:36px;">역할 기반 접근 제어(RBAC)와 다층 보안으로 정보를 안전하게 보호합니다</p>
+    <div class="grid-3">
+      <div>
+        <h3 style="font-size:14px;font-weight:700;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e2e8f0;">🔐 역할별 권한 (RBAC)</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:14px;">
+            <div style="font-size:12px;font-weight:700;color:#b91c1c;margin-bottom:6px;">👑 Admin (관리자)</div>
+            <ul style="list-style:none;font-size:11px;color:#7f1d1d;line-height:1.8;">
+              <li>▸ 모든 기능 접근</li>
+              <li>▸ 사용자/권한 관리</li>
+              <li>▸ AI 모델 관리</li>
+              <li>▸ SLA 정책 설정</li>
+              <li>▸ 감사 로그 조회</li>
+            </ul>
+          </div>
+          <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:14px;">
+            <div style="font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:6px;">🔧 Manager (담당자)</div>
+            <ul style="list-style:none;font-size:11px;color:#1e3a8a;line-height:1.8;">
+              <li>▸ 오류 처리/배정</li>
+              <li>▸ 상태 변경/승인</li>
+              <li>▸ 댓글 작성</li>
+              <li>▸ SLA 현황 조회</li>
+            </ul>
+          </div>
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px;">
+            <div style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px;">👤 User (일반사용자)</div>
+            <ul style="list-style:none;font-size:11px;color:#14532d;line-height:1.8;">
+              <li>▸ 오류 보고</li>
+              <li>▸ 내 오류 조회</li>
+              <li>▸ 댓글 작성</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:14px;font-weight:700;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e2e8f0;">🛡️ 인증 체계</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="card light" style="padding:16px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px;">☁️ Replit 배포 환경</div>
+            <p style="font-size:12px;color:var(--text-light);">Replit OIDC (OpenID Connect)<br>SSO 싱글 사인온 지원</p>
+          </div>
+          <div class="card light" style="padding:16px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px;">🔒 오프라인 배포 환경</div>
+            <p style="font-size:12px;color:var(--text-light);">로컬 인증<br>bcrypt 해시 비밀번호 (salt: 10)</p>
+          </div>
+          <div class="card light" style="padding:16px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px;">🗄️ 세션 관리</div>
+            <p style="font-size:12px;color:var(--text-light);">PostgreSQL 기반<br>서버 측 세션 저장</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:14px;font-weight:700;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e2e8f0;">🔒 보안 기능</h3>
+        <ul class="check-list" style="margin-top:0;">
+          <li><strong>SQL Injection 방지</strong> — Drizzle ORM 파라미터화 쿼리</li>
+          <li><strong>CORS 보호</strong> — 허용된 도메인만 API 접근</li>
+          <li><strong>파일 업로드 검증</strong> — MIME 타입, 크기 제한</li>
+          <li><strong>감사 로그</strong> — 모든 주요 작업 이력 기록</li>
+          <li><strong>라이선스 보호</strong> — HMAC-SHA256 서명</li>
+          <li><strong>시간 조작 감지</strong> — Time Jump Detection</li>
+          <li><strong>미들웨어 보호</strong> — requireAuth / requireAdminAuth</li>
+          <li><strong>환경변수 분리</strong> — Replit Secrets 관리</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 10 : 배포 옵션 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-dark" id="deploy">
+  <div class="slide-inner">
+    <div class="section-num">09 — DEPLOYMENT</div>
+    <h2 class="section-title" style="color:#fff;">유연한 배포 옵션</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.6);margin-bottom:36px;">소규모 테스트부터 대규모 운영 환경까지, 상황에 맞게 선택하세요</p>
+
+    <div class="grid-2" style="margin-bottom:28px;align-items:start;">
+      <div style="background:rgba(56,189,248,0.08);border:2px solid rgba(56,189,248,0.2);border-radius:20px;padding:28px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+          <div style="background:rgba(56,189,248,0.2);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:#38bdf8;">Minimal 구성</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4);">RAM 4GB+ 권장</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+          <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600;">🐘 PostgreSQL 16</div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600;">⚡ AI 기반 오류 접수 시스템 App (Node.js)</div>
+        </div>
+        <ul style="list-style:none;font-size:12px;color:rgba(255,255,255,0.6);line-height:2;">
+          <li>✓ 소규모 팀 환경</li>
+          <li>✓ 리소스 제한 환경</li>
+          <li>✓ 빠른 테스트 배포</li>
+          <li>✓ 기본 AI 기능 포함</li>
+        </ul>
+      </div>
+      <div style="background:rgba(99,102,241,0.08);border:2px solid rgba(99,102,241,0.3);border-radius:20px;padding:28px;position:relative;">
+        <div style="position:absolute;top:-12px;right:20px;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:#fff;">RECOMMENDED</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+          <div style="background:rgba(99,102,241,0.2);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:#a5b4fc;">Full 구성</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4);">RAM 8GB+ 권장</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
+          <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;">🐘 PostgreSQL 16 + 🧲 Milvus (벡터DB)</div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;">⚡ AI 기반 오류 접수 시스템 App + 🧠 Qwen 2.5 1.5B LLM</div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;">📊 Prometheus + Alertmanager + Loki</div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;">📨 NATS + Anomaly Detector (PyOD)</div>
+        </div>
+        <ul style="list-style:none;font-size:12px;color:rgba(255,255,255,0.6);line-height:2;">
+          <li>✓ 운영 환경 (Production)</li>
+          <li>✓ 전체 모니터링 포함</li>
+          <li>✓ RAG/벡터 검색 활용</li>
+          <li>✓ 이상 탐지 자동화</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div style="font-size:14px;font-weight:700;color:#38bdf8;margin-bottom:12px;">🔒 폐쇄망(Air-Gap) 배포 프로세스</div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:12px 16px;font-size:12px;font-weight:600;margin-bottom:4px;">① 인터넷 환경</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);">prepare-offline.sh 실행<br>Docker 이미지 + AI 모델 패키징</div>
+        </div>
+        <div style="font-size:20px;color:#38bdf8;">▶</div>
+        <div style="text-align:center;">
+          <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:12px 16px;font-size:12px;font-weight:600;margin-bottom:4px;">② 패키지 전달</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);">USB 또는 망전환장비<br>~3GB 오프라인 패키지</div>
+        </div>
+        <div style="font-size:20px;color:#38bdf8;">▶</div>
+        <div style="text-align:center;">
+          <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:12px 16px;font-size:12px;font-weight:600;margin-bottom:4px;">③ 폐쇄망 설치</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);">docker load + docker-compose up<br>원클릭 설치</div>
+        </div>
+        <div style="font-size:20px;color:#38bdf8;">▶</div>
+        <div style="text-align:center;">
+          <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:12px 16px;font-size:12px;font-weight:600;margin-bottom:4px;">④ 서비스 시작</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);">모든 AI 기능 정상 작동<br>완전 오프라인 운영</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 11 : 배치 스케줄 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-light" id="spec">
+  <div class="slide-inner">
+    <div class="section-num dark">10 — BATCH &amp; SPEC</div>
+    <h2 class="section-title" style="color:var(--dark);">자동 배치 처리 &amp; 시스템 사양</h2>
+    <p class="lead" style="color:var(--text-light);margin-bottom:36px;">부하 분산을 위한 1시간 간격 배치 스케줄 및 성능 목표</p>
+
+    <div style="background:#0f172a;border-radius:20px;padding:32px;margin-bottom:28px;">
+      <h3 style="font-size:15px;font-weight:700;color:#38bdf8;margin-bottom:24px;">🕐 일별 배치 처리 타임라인</h3>
+      <div style="display:flex;gap:0;position:relative;">
+        <div style="position:absolute;top:28px;left:10%;right:10%;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;"></div>
+        <div style="flex:1;text-align:center;padding-top:0;">
+          <div style="position:relative;display:inline-block;margin-bottom:20px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:#6366f1;border:3px solid #0f172a;margin:0 auto;"></div>
+          </div>
+          <div style="font-size:18px;font-weight:900;color:#a5b4fc;margin-bottom:4px;">01:00</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">라이선스 검증</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);">⚡ 경량 처리</div>
+        </div>
+        <div style="flex:1;text-align:center;">
+          <div style="position:relative;display:inline-block;margin-bottom:20px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:#0ea5e9;border:3px solid #0f172a;margin:0 auto;"></div>
+          </div>
+          <div style="font-size:18px;font-weight:900;color:#7dd3fc;margin-bottom:4px;">02:00</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">OCR 배치</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);">🖼️ 중간 처리</div>
+        </div>
+        <div style="flex:1;text-align:center;">
+          <div style="position:relative;display:inline-block;margin-bottom:20px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:#8b5cf6;border:3px solid #0f172a;margin:0 auto;"></div>
+          </div>
+          <div style="font-size:18px;font-weight:900;color:#c4b5fd;margin-bottom:4px;">03:00</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">임베딩 생성</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);">🧠 고부하 처리</div>
+        </div>
+        <div style="flex:1;text-align:center;">
+          <div style="position:relative;display:inline-block;margin-bottom:20px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:#10b981;border:3px solid #0f172a;margin:0 auto;"></div>
+          </div>
+          <div style="font-size:18px;font-weight:900;color:#6ee7b7;margin-bottom:4px;">04:00</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">SLA 위반 체크</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);">📊 경량 처리</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="font-size:15px;font-weight:700;color:var(--primary);margin-bottom:12px;">🎯 성능 목표 (ServiceNow급)</h3>
+        <table class="data-table light" style="font-size:13px;">
+          <thead><tr><th>지표</th><th>목표값</th></tr></thead>
+          <tbody>
+            <tr><td>P95 응답 시간</td><td><strong>&lt; 350ms</strong> (120 RPS 기준)</td></tr>
+            <tr><td>P99 응답 시간</td><td><strong>&lt; 500ms</strong></td></tr>
+            <tr><td>오류율</td><td><strong>&lt; 1%</strong></td></tr>
+            <tr><td>동시 사용자</td><td><strong>120명 이상</strong></td></tr>
+            <tr><td>DB 연결 풀</td><td><strong>최대 30개</strong> (최적화)</td></tr>
+            <tr><td>메트릭 갱신</td><td><strong>5초</strong> 자동 수집</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="font-size:15px;font-weight:700;color:var(--primary);margin-bottom:12px;">🔎 이상 탐지 알고리즘</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+          <div class="card light" style="padding:14px;display:flex;gap:12px;align-items:center;">
+            <div style="font-size:20px;">🌲</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--primary);">Isolation Forest</div>
+              <div style="font-size:11px;color:var(--text-light);">전체 이상 패턴 탐지</div>
+            </div>
+          </div>
+          <div class="card light" style="padding:14px;display:flex;gap:12px;align-items:center;">
+            <div style="font-size:20px;">📍</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--primary);">LOF (Local Outlier Factor)</div>
+              <div style="font-size:11px;color:var(--text-light);">지역 이상치 탐지</div>
+            </div>
+          </div>
+          <div class="card light" style="padding:14px;display:flex;gap:12px;align-items:center;">
+            <div style="font-size:20px;">⚡</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--primary);">COPOD</div>
+              <div style="font-size:11px;color:var(--text-light);">빠른 이상치 탐지 (고속)</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;font-size:12px;color:#1e3a8a;">
+          <strong>멀티 아키텍처 지원:</strong> x86_64 (AMD64) / ARM64 (Apple Silicon, ARM 서버)<br>
+          기반 이미지: Debian 12 Bookworm / Ubuntu 22.04
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 12 : 기대 효과 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-dark" id="effect">
+  <div class="slide-inner">
+    <div class="section-num">11 — EXPECTED EFFECT</div>
+    <h2 class="section-title" style="color:#fff;">기대 효과 및 ROI</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.6);margin-bottom:36px;">AI 기반 오류 접수 시스템 도입 후 업무 효율이 획기적으로 향상됩니다</p>
+
+    <div style="margin-bottom:28px;">
+      <h3 style="font-size:15px;font-weight:700;color:#38bdf8;margin-bottom:16px;">📊 기존 방식 vs AI 기반 오류 접수 시스템 적용 후</h3>
+      <table class="compare-table" style="border-radius:12px;overflow:hidden;">
+        <thead>
+          <tr>
+            <th class="col-item" style="border-radius:12px 0 0 0;">항목</th>
+            <th class="col-before" style="width:200px;">기존 방식</th>
+            <th class="col-after" style="width:200px;border-radius:0 12px 0 0;">AI 기반 오류 접수 시스템 적용 후</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-item" style="font-size:13px;color:rgba(255,255,255,0.7);">오류 접수 시간</td>
+            <td class="before">5~10분</td>
+            <td class="after">1~2분 <span style="font-size:11px;opacity:0.7;">(80% 감소)</span></td>
+          </tr>
+          <tr>
+            <td class="col-item" style="font-size:13px;color:rgba(255,255,255,0.7);">제목 작성 시간</td>
+            <td class="before">1~2분</td>
+            <td class="after">0초 <span style="font-size:11px;opacity:0.7;">(AI 자동)</span></td>
+          </tr>
+          <tr>
+            <td class="col-item" style="font-size:13px;color:rgba(255,255,255,0.7);">유사 사례 검색</td>
+            <td class="before">10~30분</td>
+            <td class="after">3~5초 <span style="font-size:11px;opacity:0.7;">(RAG 검색)</span></td>
+          </tr>
+          <tr>
+            <td class="col-item" style="font-size:13px;color:rgba(255,255,255,0.7);">SLA 추적</td>
+            <td class="before">수동 (누락 발생)</td>
+            <td class="after">100% 자동 추적</td>
+          </tr>
+          <tr>
+            <td class="col-item" style="font-size:13px;color:rgba(255,255,255,0.7);">이미지 텍스트 추출</td>
+            <td class="before">수동 타이핑</td>
+            <td class="after">OCR 자동 추출</td>
+          </tr>
+          <tr>
+            <td class="col-item" style="font-size:13px;color:rgba(255,255,255,0.7);">보고서 작성</td>
+            <td class="before">1~2시간</td>
+            <td class="after">자동 생성</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-4">
+      <div class="roi-box">
+        <div class="roi-icon">⏱️</div>
+        <div class="roi-val">80%</div>
+        <div class="roi-label">접수 시간 단축</div>
+        <div class="roi-sub">10분 → 2분</div>
+      </div>
+      <div class="roi-box">
+        <div class="roi-icon">🔍</div>
+        <div class="roi-val">99%</div>
+        <div class="roi-label">검색 시간 단축</div>
+        <div class="roi-sub">30분 → 5초</div>
+      </div>
+      <div class="roi-box">
+        <div class="roi-icon">📋</div>
+        <div class="roi-val">100%</div>
+        <div class="roi-label">SLA 자동 추적</div>
+        <div class="roi-sub">누락 0건</div>
+      </div>
+      <div class="roi-box">
+        <div class="roi-icon">💰</div>
+        <div class="roi-val">6개월</div>
+        <div class="roi-label">투자 회수 기간</div>
+        <div class="roi-sub">예상 ROI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 13 : 기술 스택 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide slide-light" id="stack">
+  <div class="slide-inner">
+    <div class="section-num dark">12 — TECH STACK</div>
+    <h2 class="section-title" style="color:var(--dark);">기술 스택 요약</h2>
+    <p class="lead" style="color:var(--text-light);margin-bottom:36px;">검증된 최신 기술들로 구성된 견고한 풀스택 아키텍처</p>
+
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+      <div class="arch-layer">
+        <div class="arch-label">Frontend</div>
+        <div class="arch-items">
+          <div class="arch-chip" style="color:#61dafb;background:rgba(97,218,251,0.1);border-color:rgba(97,218,251,0.2);">React 18</div>
+          <div class="arch-chip" style="color:#3178c6;background:rgba(49,120,198,0.1);border-color:rgba(49,120,198,0.2);">TypeScript</div>
+          <div class="arch-chip" style="color:#646cff;background:rgba(100,108,255,0.1);border-color:rgba(100,108,255,0.2);">Vite</div>
+          <div class="arch-chip" style="color:#38bdf8;background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.2);">Tailwind CSS</div>
+          <div class="arch-chip">shadcn/ui</div>
+          <div class="arch-chip">TanStack Query</div>
+          <div class="arch-chip">React Hook Form</div>
+          <div class="arch-chip">Wouter</div>
+          <div class="arch-chip">Chart.js</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-label">Backend</div>
+        <div class="arch-items">
+          <div class="arch-chip" style="color:#68a063;background:rgba(104,160,99,0.1);border-color:rgba(104,160,99,0.2);">Node.js</div>
+          <div class="arch-chip" style="color:#f0db4f;background:rgba(240,219,79,0.1);border-color:rgba(240,219,79,0.2);">Express.js</div>
+          <div class="arch-chip" style="color:#3178c6;background:rgba(49,120,198,0.1);border-color:rgba(49,120,198,0.2);">TypeScript</div>
+          <div class="arch-chip">Drizzle ORM</div>
+          <div class="arch-chip" style="color:#336791;background:rgba(51,103,145,0.1);border-color:rgba(51,103,145,0.2);">PostgreSQL</div>
+          <div class="arch-chip">Passport.js</div>
+          <div class="arch-chip">Zod</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-label">AI / ML</div>
+        <div class="arch-items">
+          <div class="arch-chip" style="color:#4285f4;background:rgba(66,133,244,0.1);border-color:rgba(66,133,244,0.2);">Google Gemini 2.5</div>
+          <div class="arch-chip" style="color:#a78bfa;background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.2);">Qwen 2.5 1.5B</div>
+          <div class="arch-chip">@xenova/transformers</div>
+          <div class="arch-chip">node-llama-cpp</div>
+          <div class="arch-chip">Tesseract.js</div>
+          <div class="arch-chip">KoCLIP</div>
+          <div class="arch-chip" style="color:#00bcd4;background:rgba(0,188,212,0.1);border-color:rgba(0,188,212,0.2);">Milvus</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-label">Monitoring</div>
+        <div class="arch-items">
+          <div class="arch-chip" style="color:#e6522c;background:rgba(230,82,44,0.1);border-color:rgba(230,82,44,0.2);">Prometheus</div>
+          <div class="arch-chip" style="color:#f46800;background:rgba(244,104,0,0.1);border-color:rgba(244,104,0,0.2);">Prometheus</div>
+          <div class="arch-chip">Loki</div>
+          <div class="arch-chip">Promtail</div>
+          <div class="arch-chip">NATS</div>
+          <div class="arch-chip" style="color:#3f72af;background:rgba(63,114,175,0.1);border-color:rgba(63,114,175,0.2);">Python PyOD</div>
+          <div class="arch-chip">k6</div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-label">Infra</div>
+        <div class="arch-items">
+          <div class="arch-chip" style="color:#2496ed;background:rgba(36,150,237,0.1);border-color:rgba(36,150,237,0.2);">Docker</div>
+          <div class="arch-chip">Docker Compose</div>
+          <div class="arch-chip">Debian 12</div>
+          <div class="arch-chip">Ubuntu 22.04</div>
+          <div class="arch-chip">x86_64 / ARM64</div>
+          <div class="arch-chip">Neon PostgreSQL</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card light" style="padding:18px;text-align:center;">
+        <div style="font-size:24px;margin-bottom:8px;">🏗️</div>
+        <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:4px;">클린 아키텍처</div>
+        <div style="font-size:12px;color:var(--text-light);">프론트엔드·백엔드 완전 분리<br>공유 타입(shared/schema.ts)</div>
+      </div>
+      <div class="card light" style="padding:18px;text-align:center;">
+        <div style="font-size:24px;margin-bottom:8px;">📦</div>
+        <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:4px;">컨테이너 최적화</div>
+        <div style="font-size:12px;color:var(--text-light);">멀티 아키텍처 Docker 이미지<br>오프라인 패키지 자동 생성</div>
+      </div>
+      <div class="card light" style="padding:18px;text-align:center;">
+        <div style="font-size:24px;margin-bottom:8px;">📐</div>
+        <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:4px;">타입 안전성</div>
+        <div style="font-size:12px;color:var(--text-light);">TypeScript 전 계층 적용<br>Drizzle ORM + Zod 검증</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 14 : CTA / 마무리 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide footer-slide" id="cta">
+  <div class="cover-decoration deco-1" style="opacity:0.2;"></div>
+  <div class="cover-decoration deco-2" style="opacity:0.2;"></div>
+  <div class="slide-inner" style="text-align:center;position:relative;z-index:1;">
+    <div style="font-size:48px;margin-bottom:20px;">🚀</div>
+    <div class="slide-tag" style="display:inline-flex;margin-bottom:24px;">AI 기반 오류 접수 시스템 · 제품 소개서</div>
+    <h2 class="section-title" style="color:#fff;margin-bottom:16px;">
+      AI가 함께하는<br>더 스마트한 IT 서비스 관리
+    </h2>
+    <p class="lead" style="color:rgba(255,255,255,0.6);margin:0 auto 40px;text-align:center;">
+      631 FP 규모의 엔터프라이즈 ITSM 플랫폼<br>
+      폐쇄망 완전 지원 · ITIL 기반 · 한국어 최적화
+    </p>
+
+    <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:48px;">
+      <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:20px 28px;text-align:center;min-width:140px;">
+        <div style="font-size:28px;font-weight:900;color:#38bdf8;margin-bottom:4px;">631 FP</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);">기능 점수</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:20px 28px;text-align:center;min-width:140px;">
+        <div style="font-size:28px;font-weight:900;color:#a5b4fc;margin-bottom:4px;">18 탭</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);">통합 대시보드</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:20px 28px;text-align:center;min-width:140px;">
+        <div style="font-size:28px;font-weight:900;color:#6ee7b7;margin-bottom:4px;">5종 AI</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);">하이브리드 모델</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:20px 28px;text-align:center;min-width:140px;">
+        <div style="font-size:28px;font-weight:900;color:#fcd34d;margin-bottom:4px;">100%</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);">오프라인 지원</div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:28px;">
+      <div style="font-size:13px;color:rgba(255,255,255,0.35);margin-bottom:8px;">
+         AI 기반 오류 접수 시스템 | AI 기반 통합 IT 서비스 요청 관리 시스템
+      </div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.2);">
+         본 문서의 모든 내용은 AI 기반 오류 접수 시스템을 기반으로 작성되었습니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.scrollY - 60;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('.slide[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 120) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? '#fff' : 'rgba(255,255,255,0.6)';
+      link.style.background = link.getAttribute('href') === '#' + current
+        ? 'rgba(255,255,255,0.1)' : '';
+    });
+  });
+</script>
+</body>
+</html>

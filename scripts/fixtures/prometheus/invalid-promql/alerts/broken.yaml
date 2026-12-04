@@ -1,0 +1,7 @@
+groups:
+  - name: broken-promql
+    rules:
+      - alert: BrokenPromql
+        expr: sum(
+        labels:
+          severity: warning

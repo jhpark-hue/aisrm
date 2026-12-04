@@ -1,0 +1,7 @@
+groups:
+  - name: broken-yaml
+    rules:
+      - alert: BrokenYaml
+        expr: up == 0
+       labels:
+          severity: warning
