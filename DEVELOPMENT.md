@@ -138,7 +138,7 @@ npm run build
 npm run test:image-validation
 ```
 
-The build produces the Express bundle at `dist/index.js` and the browser assets at `dist/public/`. TypeScript and both bundles passed in the initial public release check. Nine image tests passed. Two WebP tests failed during temporary file cleanup with a Windows file lock. Use Linux or WSL to reproduce that suite without the same Windows file-lock behavior.
+The build produces the Express bundle at `dist/index.js` and the browser assets at `dist/public/`. The image validation suite checks static and animated WebP, truncated images, and cleanup of rejected uploads. On Windows, validation reads the file into memory before decoding so the decoder does not retain a lock on the upload.
 
 ## Troubleshooting
 

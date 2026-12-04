@@ -22,12 +22,11 @@ function isImageUpload(file: MulterFile): boolean {
     IMAGE_EXTENSIONS.has(path.extname(file.originalname).toLowerCase());
 }
 
-async function assertCompleteImageContainer(
-  filePath: string,
+function assertCompleteImageContainer(
+  content: Buffer,
   format: string,
   originalName: string,
-): Promise<void> {
-  const content = await fs.readFile(filePath);
+): void {
   let complete = false;
 
   switch (format) {
@@ -69,7 +68,9 @@ export async function validateUploadedImage(file: MulterFile): Promise<void> {
   }
 
   try {
-    const image = sharp(file.path, {
+    // Decode from a buffer so Sharp cannot retain a lock on the upload on Windows.
+    const content = await fs.readFile(file.path);
+    const image = sharp(content, {
       failOn: "error",
       limitInputPixels: 40_000_000,
       animated: true,
@@ -87,7 +88,7 @@ export async function validateUploadedImage(file: MulterFile): Promise<void> {
       throw new InvalidUploadedImageError("이미지 크기 정보를 확인할 수 없습니다.", file.originalname);
     }
 
-    await assertCompleteImageContainer(file.path, metadata.format, file.originalname);
+    assertCompleteImageContainer(content, metadata.format, file.originalname);
 
     // metadata()는 헤더만 읽을 수 있으므로 실제 픽셀 디코딩까지 수행한다.
     await image.clone().raw().toBuffer();
