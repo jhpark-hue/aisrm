@@ -615,7 +615,7 @@ export default function ErrorSubmitPage() {
                           }
                         </span>
                         <span className="text-xs text-gray-500">
-                          PNG, JPG, GIF 파일만 가능 (최대 10MB, 5개 파일)
+                          PNG, JPG, GIF, WebP 파일만 가능 (최대 10MB, 5개 파일)
                         </span>
                       </label>
                     </div>
