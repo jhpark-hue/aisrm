@@ -1,4 +1,19 @@
-# AISRM
+# AISRM · AI 기반 오류·변경 요청 관리 시스템
+
+AISRM은 주식회사 에이아이아테나(AI ATENA)의 테스트 오류 접수와 처리 이력 관리 프로젝트입니다. 단위·통합·사용자 테스트에서 발견한 오류와 개선 요청을 접수하고, 담당자의 검토·승인과 개발팀의 수정·처리 이력 관리를 지원합니다.
+
+- 시스템 분류, 오류 설명과 화면 이미지를 포함한 오류 접수
+- 보고서·변경 요청의 검토·승인과 처리 현황 관리
+- 축적된 오류 정보와 해결 사례를 활용한 유사 오류 및 과거 처리 내역 검색
+- 검색·모델 서비스 구성에 따른 지식 검색과 AI 대응 가이드
+
+AI 분석과 안내 기능에는 별도 모델·서비스 설정이 필요합니다. 운영 설정, 실제 접수 데이터와 모델 가중치는 공개 소스에 포함되지 않습니다.
+
+[AI ATENA 회사 홈페이지](https://www.aiatena.com/) · [공개 프로젝트 소개](https://www.aiatena.com/research/projects/) · [개발 환경 안내](DEVELOPMENT.md)
+
+이용 조건과 저작권 표기는 [LICENSE](LICENSE)를 확인해 주세요.
+
+## English overview
 
 AISRM is an AI-assisted issue intake and tracking application. Users can file an issue with a system category, description, and optional screenshots. Staff can review reports and track their resolution. Optional model integrations support title generation and classification.
 
